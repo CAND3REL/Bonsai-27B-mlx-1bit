@@ -139,17 +139,7 @@ You are a helpful assistant
 
 ### MLX (Apple Silicon — Mac)
 
-```bash
-# Install the PrismML fork of MLX (includes the 1-bit hybrid-attention kernels)
-pip install git+https://github.com/PrismML-Eng/mlx
-
-# Run inference
-mlx.generate \
-    --model prism-ml/Bonsai-27B-mlx-1bit \
-    --prompt "Explain quantum computing in simple terms." \
-    --max-tokens 256 \
-    --temp 0.7 --top-p 0.95 --top-k 20
-```
+Use the [Bonsai-demo repo](https://github.com/PrismML-Eng/Bonsai-demo) to run 1-bit Bonsai 27B on MacBook. At ~3.9 GB, the model fits within the per-app memory budget of an iPhone 17 Pro Max with headroom for the KV cache and activations.
 
 ### iOS / macOS (Swift)
 
