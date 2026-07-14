@@ -141,10 +141,10 @@ You are a helpful assistant
 
 ```bash
 # Install the PrismML fork of MLX (includes the 1-bit hybrid-attention kernels)
-pip install git+https://github.com/PrismML-Eng/mlx-lm
+pip install git+https://github.com/PrismML-Eng/mlx
 
 # Run inference
-mlx_lm.generate \
+mlx.generate \
     --model prism-ml/Bonsai-27B-mlx-1bit \
     --prompt "Explain quantum computing in simple terms." \
     --max-tokens 256 \
