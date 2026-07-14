@@ -3,6 +3,7 @@ license: apache-2.0
 library_name: mlx
 pipeline_tag: text-generation
 tags:
+- conversational
 - 1-bit
 - mlx
 - cuda
