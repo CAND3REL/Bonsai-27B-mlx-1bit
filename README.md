@@ -139,7 +139,7 @@ You are a helpful assistant
 
 ### MLX (Apple Silicon — Mac)
 
-Use the [Bonsai-demo repo](https://github.com/PrismML-Eng/Bonsai-demo) to run 1-bit Bonsai 27B on MacBook. At ~3.9 GB, the model fits within the per-app memory budget of an iPhone 17 Pro Max with headroom for the KV cache and activations.
+Use the [Bonsai-demo repo](https://github.com/PrismML-Eng/Bonsai-demo) to run 1-bit Bonsai 27B on MacBook.
 
 ### iOS / macOS (Swift)
 
