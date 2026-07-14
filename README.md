@@ -55,14 +55,14 @@ Full 27B-class reasoning in binary transformer weights — the first 27B-class m
 | Item              | Specification                                                                                    |
 | :---------------- | :----------------------------------------------------------------------------------------------- |
 | Base model        | Derived from Qwen3.6-27B, a 27B hybrid-attention causal language model (architecture unchanged)  |
-| Parameters        | ~27.3B binary language weights (~24.8B backbone across 64 blocks + ~2.5B embedding/LM head) + ~0.46B vision tower (27 blocks) |
-| Architecture      | Hybrid attention (~75% linear / ~25% full attention), SwiGLU MLP, RoPE, RMSNorm                   |
+| Parameters        | 27.3B binary language weights (24.8B backbone across 64 blocks + 2.5B embedding/LM head) + 0.46B vision tower (27 blocks) |
+| Architecture      | Hybrid attention (75% linear / 25% full attention), SwiGLU MLP, RoPE, RMSNorm                   |
 | Context length    | 262K tokens (full-context capable on-device, enabled by the predominantly linear-attention backbone) |
-| KV cache          | Near-lossless 4-bit KV quantization; the hybrid backbone grows a full-attention cache on only 16 of 64 layers (~4.3 GB at the full 262K window) |
+| KV cache          | Near-lossless 4-bit KV quantization; the hybrid backbone grows a full-attention cache on only 16 of 64 layers (4.3 GB at the full 262K window) |
 | Weight format     | Binary g128: {−1, +1} weights with FP16 group-wise scaling                                        |
 | Low-bit coverage  | Embeddings, attention projections, MLP projections, LM head                                       |
-| Vision tower      | HQQ 4-bit; optional ~0.63 GB mmproj pack, loaded only for image input                             |
-| Deployed size     | **~3.9 GB** (~14.2x smaller than FP16)                                                            |
+| Vision tower      | HQQ 4-bit; optional 0.63 GB mmproj pack, loaded only for image input                             |
+| Deployed size     | **3.9 GB** (14.2x smaller than FP16)                                                            |
 | Acceleration      | DSpark speculative-decoding drafter layer provided                                                |
 | Backends          | Apple MLX (Python, Swift) and CUDA                                                                |
 | License           | Apache 2.0                                                                                        |
@@ -71,14 +71,14 @@ Full 27B-class reasoning in binary transformer weights — the first 27B-class m
 
 Each weight is a single sign bit: `0` maps to `−scale`, `1` maps to `+scale`. Every group of 128 weights shares one FP16 scale factor.
 
-Effective bits per weight: **1.125** (1 sign bit + 16-bit scale amortized over 128 weights) — an idealized ~14.2x reduction vs FP16. This is the most aggressive operating point in the Bonsai 27B family: it minimizes both stored footprint and the weight traffic incurred at every decoding step, and it is what brings a 27B model within a phone's memory budget.
+Effective bits per weight: **1.125** (1 sign bit + 16-bit scale amortized over 128 weights) — an idealized 14.2x reduction vs FP16. This is the most aggressive operating point in the Bonsai 27B family: it minimizes both stored footprint and the weight traffic incurred at every decoding step, and it is what brings a 27B model within a phone's memory budget.
 
 ### Memory Requirement
 
 | Format              | True bits/weight | Size        | Reduction   |
 | :------------------ | ---------------: | ----------: | ----------: |
-| FP16 (baseline)     | 16.0             | ~54 GB      | 1.0x        |
-| **Binary g128**     | **1.125**        | **~3.9 GB** | **~14.2x**  |
+| FP16 (baseline)     | 16.0             | 54 GB      | 1.0x        |
+| **Binary g128**     | **1.125**        | **3.9 GB** | **14.2x**  |
 
 The binary build deploys at its native 1-bit g128 layout, so ideal and deployed sizes match. The deployed figure describes the language model alone — the only component that must stay resident for text inference; a negligible tail of normalization and scale parameters remains in higher precision.
 
@@ -90,7 +90,7 @@ Two optional components ship alongside the language model (on-disk sizes from th
 
 | Component      | Pack                               | Size     | Residency                          |
 | :------------- | :--------------------------------- | -------: | :--------------------------------- |
-| Language model | 1-bit g128                         | ~3.9 GB  | resident                            |
+| Language model | 1-bit g128                         | 3.9 GB  | resident                            |
 | DSpark drafter | Q4_1 (default)                     | 1.79 GB  | optional — speculative decoding     |
 | DSpark drafter | bf16 (reference)                   | 7.29 GB  | optional                            |
 | Vision tower   | mmproj HQQ 4-bit (Q8_0 container)  | 0.63 GB  | optional — multimodal input only    |
