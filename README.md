@@ -29,8 +29,7 @@ base_model:
 
 # 1-bit Bonsai 27B
 
-Full 27B-class reasoning in binary transformer weights — the first 27B-class model to run on a phone
-
+Full 2
 > **~14.2x** smaller than FP16 | **~90%** of FP16 intelligence retained | **~11 tok/s** on iPhone 17 Pro Max
 
 ## Highlights
@@ -81,8 +80,7 @@ Effective bits per weight: **1.125** (1 sign bit + 16-bit scale amortized over 1
 | FP16 (baseline)     | 16.0             | 54 GB      | 1.0x        |
 | **Binary g128**     | **1.125**        | **3.9 GB** | **14.2x**  |
 
-The binary build deploys at its native 1-bit g128 layout, so ideal and deployed sizes match. The deployed figure describes the language model alone — the only component that must stay resident for text inference; a negligible tail of normalization and scale parameters remains in higher precision.
-
+The binary build deploys at its native 1-bit g128 layout, so ideal and deployed s
 Unlike conventional low-bit builds — whose advertised labels understate their true average bit-width (a widely-used "2-bit" build of Qwen3.6-27B is really 2.8 bits/weight at 9.4 GB) — the Bonsai representation carries a bit-width that matches its name.
 
 ### Shipped Components
